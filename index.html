@@ -6,209 +6,112 @@
 <title>党员/志愿者活动签到系统</title>
 <style>
 :root {
-  --primary: #c41e3a;
-  --primary-dark: #8b0000;
-  --gold: #d4a017;
-  --bg: #f5f5f5;
-  --card: #fff;
-  --text: #333;
-  --text-light: #666;
-  --border: #e0e0e0;
-  --success: #2e7d32;
-  --danger: #c62828;
-  --radius: 10px;
-  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --primary: #c41e3a; --primary-dark: #8b0000; --gold: #d4a017;
+  --bg: #f5f5f5; --card: #fff; --text: #333; --text-light: #666;
+  --border: #e0e0e0; --success: #2e7d32; --danger: #c62828;
+  --radius: 10px; --shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
+  background: var(--bg); color: var(--text); min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
 }
-
-/* Header */
 .header {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: #fff;
-  padding: 20px 16px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  color: #fff; padding: 20px 16px; text-align: center; position: sticky; top: 0; z-index: 100;
   box-shadow: 0 2px 8px rgba(196,30,58,0.3);
 }
 .header h1 { font-size: 20px; font-weight: 600; }
 .header .subtitle { font-size: 13px; opacity: 0.85; margin-top: 4px; }
-
-/* Container */
 .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-
-/* Cards */
 .card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 16px;
+  background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
   box-shadow: var(--shadow);
 }
 .card-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--primary);
-  color: var(--primary-dark);
+  font-size: 16px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary); color: var(--primary-dark);
 }
-
-/* Form */
 .form-group { margin-bottom: 14px; }
-.form-group label {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 6px;
-  color: var(--text);
+.form-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+.form-group input, .form-group select {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 15px; transition: border-color 0.2s; background: #fafafa; font-family: inherit;
 }
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 15px;
-  transition: border-color 0.2s;
-  background: #fafafa;
-  font-family: inherit;
-}
-.form-group input:focus,
-.form-group select:focus {
-  outline: none;
-  border-color: var(--primary);
-  background: #fff;
+.form-group input:focus, .form-group select:focus {
+  outline: none; border-color: var(--primary); background: #fff;
   box-shadow: 0 0 0 3px rgba(196,30,58,0.08);
 }
-
-/* Buttons */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 24px;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: inherit;
-  gap: 6px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 11px 24px;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: inherit; gap: 6px;
 }
 .btn:active { transform: scale(0.97); }
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-  width: 100%;
-  padding: 14px;
-  font-size: 17px;
-  letter-spacing: 1px;
-}
+.btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 14px; font-size: 17px; letter-spacing: 1px; }
 .btn-primary:hover { background: var(--primary-dark); }
-.btn-outline {
-  background: #fff;
-  color: var(--primary);
-  border: 2px solid var(--primary);
-}
+.btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
 .btn-outline:hover { background: #fff5f5; }
 .btn-sm { padding: 7px 14px; font-size: 13px; }
 .btn-danger { background: var(--danger); color: #fff; }
 .btn-success { background: var(--success); color: #fff; }
 .btn-block { width: 100%; }
+.btn-xs { padding: 4px 10px; font-size: 12px; }
 
 /* Success overlay */
 .success-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  animation: fadeIn 0.2s;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex;
+  align-items: center; justify-content: center; z-index: 999; animation: fadeIn 0.2s;
 }
 .success-dialog {
-  background: #fff;
-  border-radius: 16px;
-  padding: 32px 24px;
-  text-align: center;
-  max-width: 320px;
-  width: 90%;
-  animation: scaleIn 0.3s;
+  background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center;
+  max-width: 320px; width: 90%; animation: scaleIn 0.3s;
 }
 .success-dialog .checkmark {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #e8f5e9;
-  color: var(--success);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  margin: 0 auto 16px;
+  width: 64px; height: 64px; border-radius: 50%; background: #e8f5e9; color: var(--success);
+  display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 16px;
 }
 .success-dialog h3 { font-size: 20px; margin-bottom: 8px; color: var(--success); }
 .success-dialog p { color: var(--text-light); font-size: 14px; margin-bottom: 20px; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
+/* Password modal */
+.pwd-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex;
+  align-items: center; justify-content: center; z-index: 1000; animation: fadeIn 0.2s;
+}
+.pwd-dialog {
+  background: #fff; border-radius: 16px; padding: 28px 22px; text-align: center;
+  max-width: 320px; width: 90%; animation: scaleIn 0.3s;
+}
+.pwd-dialog h3 { margin-bottom: 6px; font-size: 18px; }
+.pwd-dialog .pwd-hint { font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+.pwd-dialog input {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 16px; text-align: center; letter-spacing: 4px; margin-bottom: 14px;
+}
+.pwd-dialog input:focus { outline: none; border-color: var(--primary); }
+.pwd-error { color: var(--danger); font-size: 13px; margin-bottom: 6px; display: none; }
+
 /* Recent list */
 .recent-list { list-style: none; }
 .recent-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px;
 }
 .recent-list li:last-child { border-bottom: none; }
 .recent-list .r-name { font-weight: 500; min-width: 60px; }
-.recent-list .r-type {
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-weight: 500;
-}
+.recent-list .r-type { font-size: 12px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
 .type-party { background: #ffebee; color: var(--primary); }
 .type-volunteer { background: #e8f5e9; color: var(--success); }
 .recent-list .r-time { color: var(--text-light); font-size: 12px; }
 
-/* Tabs */
-.tabs { display: flex; gap: 0; margin-bottom: 16px; }
-.tab {
-  flex: 1;
-  padding: 10px;
-  text-align: center;
-  background: #fff;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.2s;
-}
-.tab:first-child { border-radius: 8px 0 0 8px; }
-.tab:last-child { border-radius: 0 8px 8px 0; }
-.tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
 /* Stats */
 .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
 .stat-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 16px;
-  text-align: center;
+  background: var(--card); border-radius: var(--radius); padding: 16px; text-align: center;
   box-shadow: var(--shadow);
 }
 .stat-card .stat-num { font-size: 32px; font-weight: 700; color: var(--primary); }
@@ -220,169 +123,128 @@ table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
 th { background: #fafafa; font-weight: 600; position: sticky; top: 0; color: var(--text-light); font-size: 12px; }
 tr:hover td { background: #fafafa; }
-.text-right { text-align: right; }
 .text-center { text-align: center; }
 
 /* Filter bar */
 .filter-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-.filter-bar input,
-.filter-bar select {
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 13px;
-  flex: 1;
-  min-width: 100px;
-  font-family: inherit;
-  background: #fff;
+.filter-bar input, .filter-bar select {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; flex: 1; min-width: 100px; font-family: inherit; background: #fff;
 }
-.filter-bar input:focus,
-.filter-bar select:focus { outline: none; border-color: var(--primary); }
+.filter-bar input:focus, .filter-bar select:focus { outline: none; border-color: var(--primary); }
 
 /* QR section */
 .qr-section { text-align: center; }
 .qr-section img { border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; }
 .qr-url-input {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 13px;
-  margin-bottom: 8px;
-  font-family: monospace;
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; margin-bottom: 8px; font-family: monospace;
 }
 
 /* Toast */
 .toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #333;
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 20px;
-  font-size: 14px;
-  z-index: 9999;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #333; color: #fff; padding: 10px 20px; border-radius: 20px;
+  font-size: 14px; z-index: 9999; pointer-events: none;
   animation: toastIn 0.3s, toastOut 0.3s 2s forwards;
-  pointer-events: none;
 }
 @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
 @keyframes toastOut { from { opacity: 1; } to { opacity: 0; } }
 
-/* Hidden */
 .hidden { display: none !important; }
-
-/* Footer */
-.footer-nav {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  padding-bottom: 24px;
-}
-
-/* Summary table highlight */
-.summary-highlight { background: #fff9e6; }
-.summary-highlight td { font-weight: 500; }
-
-/* Delete btn */
-.delete-btn {
-  background: none;
-  border: none;
-  color: #999;
-  cursor: pointer;
-  font-size: 16px;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-.delete-btn:hover { color: var(--danger); background: #ffebee; }
+.footer-nav { display: flex; gap: 8px; margin-top: 16px; padding-bottom: 24px; }
 
 /* Identity badge */
 .identity-badge {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: #fef9f0;
-  border: 1px solid #f0d89c;
-  border-radius: var(--radius);
-  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  background: #fef9f0; border: 1px solid #f0d89c; border-radius: var(--radius); margin-bottom: 16px;
 }
 .identity-badge .id-avatar {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  font-weight: 700;
-  flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--primary);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; flex-shrink: 0;
 }
 .identity-badge .id-info { flex: 1; min-width: 0; }
 .identity-badge .id-info .id-name { font-weight: 600; font-size: 16px; }
 .identity-badge .id-info .id-meta { font-size: 12px; color: var(--text-light); }
 .identity-badge .id-switch {
-  font-size: 12px;
-  color: var(--primary);
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-decoration: underline;
-  white-space: nowrap;
-  padding: 4px 8px;
+  font-size: 12px; color: var(--primary); background: none; border: none;
+  cursor: pointer; text-decoration: underline; white-space: nowrap; padding: 4px 8px;
 }
 
 /* Collapsible fields */
 .collapse-fields { overflow: hidden; transition: max-height 0.3s; }
 .collapse-fields.collapsed { max-height: 0 !important; margin: 0 !important; }
 .collapse-toggle {
-  display: block;
-  width: 100%;
-  padding: 6px;
-  background: none;
-  border: 1px dashed var(--border);
-  border-radius: 6px;
-  color: var(--text-light);
-  font-size: 12px;
-  cursor: pointer;
-  margin-bottom: 14px;
+  display: block; width: 100%; padding: 6px; background: none;
+  border: 1px dashed var(--border); border-radius: 6px; color: var(--text-light);
+  font-size: 12px; cursor: pointer; margin-bottom: 14px;
 }
 
-/* Activity type big selector */
-.activity-type-selector { display: flex; gap: 10px; margin-bottom: 14px; }
-.activity-type-option {
-  flex: 1;
-  padding: 16px 12px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: #fff;
-  font-size: 15px;
-  font-weight: 500;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
+/* Activity cards (checkin page) */
+.activity-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.activity-card {
+  display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+  border: 2px solid var(--border); border-radius: var(--radius); cursor: pointer;
+  transition: all 0.15s; background: #fff; -webkit-tap-highlight-color: transparent; user-select: none;
 }
-.activity-type-option:active { transform: scale(0.96); }
-.activity-type-option.selected-party {
-  border-color: var(--primary);
-  background: #fff5f5;
-  color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(196,30,58,0.1);
+.activity-card:active { transform: scale(0.98); }
+.activity-card.selected {
+  border-color: var(--primary); background: #fff5f5;
+  box-shadow: 0 0 0 3px rgba(196,30,58,0.08);
 }
-.activity-type-option.selected-volunteer {
-  border-color: var(--success);
-  background: #e8f5e9;
-  color: var(--success);
-  box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+.activity-card.selected-vol {
+  border-color: var(--success); background: #e8f5e9;
+  box-shadow: 0 0 0 3px rgba(46,125,50,0.08);
 }
-.activity-type-option .type-emoji { font-size: 28px; display: block; margin-bottom: 4px; }
-.activity-type-option .type-name { font-size: 14px; }
+.activity-card .ac-emoji { font-size: 24px; flex-shrink: 0; }
+.activity-card .ac-info { flex: 1; min-width: 0; }
+.activity-card .ac-info .ac-name { font-size: 15px; font-weight: 500; }
+.activity-card .ac-info .ac-type-tag { font-size: 11px; margin-top: 2px; }
+.activity-card .ac-check {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff; transition: all 0.15s;
+}
+.activity-card.selected .ac-check { background: var(--primary); border-color: var(--primary); }
+.activity-card.selected-vol .ac-check { background: var(--success); border-color: var(--success); }
 
-/* Responsive */
+/* Activity mgmt (admin) */
+.activity-mgmt-row {
+  display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.activity-mgmt-row:last-child { border-bottom: none; }
+.activity-mgmt-row .am-info { flex: 1; min-width: 0; }
+.activity-mgmt-row .am-name { font-size: 14px; font-weight: 500; }
+.activity-mgmt-row .am-meta { font-size: 11px; color: var(--text-light); }
+.activity-mgmt-row .am-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 500; }
+.badge-active { background: #e8f5e9; color: var(--success); }
+.badge-inactive { background: #f5f5f5; color: #999; }
+.inline-form { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: end; }
+.inline-form input, .inline-form select {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit;
+}
+.inline-form input:focus, .inline-form select:focus { outline: none; border-color: var(--primary); }
+
+/* Settings */
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-row .setting-label { font-size: 14px; }
+.setting-row input {
+  width: 160px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; text-align: center; font-family: inherit;
+}
+.setting-row input:focus { outline: none; border-color: var(--primary); }
+
+.delete-btn {
+  background: none; border: none; color: #999; cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 4px;
+}
+.delete-btn:hover { color: var(--danger); background: #ffebee; }
+
 @media (max-width: 400px) {
   .header h1 { font-size: 18px; }
   .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -395,9 +257,10 @@ tr:hover td { background: #fafafa; }
 
 <noscript>
   <div style="background:#fff3cd;color:#856404;padding:16px;text-align:center;font-size:15px;border-bottom:2px solid #ffc107;">
-    ⚠️ 您的浏览器未启用 JavaScript，签到系统需要 JavaScript 才能运行。请在浏览器设置中启用 JavaScript 后刷新页面。
+    ⚠️ 签到系统需要 JavaScript 才能运行。请在浏览器设置中启用 JavaScript 后刷新。
   </div>
 </noscript>
+
 <div class="header">
   <h1>🏛 党员/志愿者活动签到系统</h1>
   <div class="subtitle" id="header-subtitle">扫码签到 · 自动统计 · 积分管理</div>
@@ -408,7 +271,7 @@ tr:hover td { background: #fafafa; }
   <!-- ==================== 签到页 ==================== -->
   <div id="checkin-view">
 
-    <!-- 身份识别卡片（老用户自动显示） -->
+    <!-- 身份识别卡 -->
     <div id="identity-badge" class="identity-badge hidden">
       <div class="id-avatar" id="id-avatar-text"></div>
       <div class="id-info">
@@ -421,7 +284,7 @@ tr:hover td { background: #fafafa; }
     <div class="card">
       <div class="card-title">📝 活动签到</div>
       <form id="checkin-form" autocomplete="off">
-        <!-- 身份信息（可折叠） -->
+        <!-- 身份信息 -->
         <div id="identity-fields" class="collapse-fields">
           <div class="form-group">
             <label>姓名 <span style="color:var(--danger)">*</span></label>
@@ -433,7 +296,7 @@ tr:hover td { background: #fafafa; }
           </div>
           <div class="form-group">
             <label>部门</label>
-            <input type="text" id="department" placeholder="请输入部门（如：内科、行政科）" list="dept-list" autocomplete="off">
+            <input type="text" id="department" placeholder="请输入部门" list="dept-list" autocomplete="off">
             <datalist id="dept-list">
               <option value="内科"><option value="外科"><option value="儿科"><option value="妇产科">
               <option value="急诊科"><option value="骨科"><option value="眼科"><option value="耳鼻喉科">
@@ -447,40 +310,31 @@ tr:hover td { background: #fafafa; }
           ▼ 展开修改信息
         </button>
 
-        <!-- 活动类型：大卡片选择（微信友好） -->
+        <!-- 活动列表（后台配置） -->
         <label style="font-size:14px;font-weight:500;margin-bottom:8px;display:block;">
-          活动类型 <span style="color:var(--danger)">*</span>
+          选择活动 <span style="color:var(--danger)">*</span>
         </label>
-        <div class="activity-type-selector">
-          <div class="activity-type-option" id="type-opt-party" onclick="selectActivityType('party')">
-            <span class="type-emoji">🏴</span>
-            <span class="type-name">党员活动</span>
-          </div>
-          <div class="activity-type-option" id="type-opt-volunteer" onclick="selectActivityType('volunteer')">
-            <span class="type-emoji">💚</span>
-            <span class="type-name">志愿者活动</span>
+        <div class="activity-list" id="activity-list">
+          <div style="text-align:center;padding:20px;color:var(--text-light);">
+            暂无可用活动，请联系管理员配置
           </div>
         </div>
-        <input type="hidden" id="activityType" value="">
+        <input type="hidden" id="selectedActivityId" value="">
 
-        <div class="form-group">
-          <label>活动名称（选填）</label>
-          <input type="text" id="activityName" placeholder="如：2026年5月主题党日活动" autocomplete="off">
-        </div>
         <button type="submit" class="btn btn-primary">✓ 确认签到</button>
       </form>
     </div>
 
     <!-- 近期签到 -->
     <div class="card">
-      <div class="card-title">📋 近期签到记录</div>
+      <div class="card-title">📋 近期签到</div>
       <ul class="recent-list" id="recent-list">
         <li style="color:var(--text-light);text-align:center;padding:20px;">暂无签到记录</li>
       </ul>
     </div>
 
     <div class="footer-nav">
-      <button class="btn btn-outline btn-block" onclick="switchView('admin')" id="admin-entry">
+      <button class="btn btn-outline btn-block" onclick="showPasswordGate()">
         🔒 管理入口
       </button>
     </div>
@@ -489,12 +343,28 @@ tr:hover td { background: #fafafa; }
   <!-- ==================== 管理后台 ==================== -->
   <div id="admin-view" class="hidden">
 
-    <!-- 统计卡片 -->
     <div class="stats-grid" id="stats-grid">
       <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label">总签到人次</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-people">0</div><div class="stat-label">参与总人数</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-party">0</div><div class="stat-label">党员活动次数</div></div>
       <div class="stat-card"><div class="stat-num" id="stat-volunteer">0</div><div class="stat-label">志愿者活动次数</div></div>
+    </div>
+
+    <!-- 活动管理 -->
+    <div class="card">
+      <div class="card-title">📋 活动管理（签到页展示的活动由此配置）</div>
+      <div id="activity-mgmt-list"></div>
+      <div class="inline-form" style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+        <input type="text" id="new-act-name" placeholder="活动名称" style="flex:2;min-width:140px;">
+        <select id="new-act-type" style="flex:1;min-width:100px;">
+          <option value="party">🏴 党员活动</option>
+          <option value="volunteer">💚 志愿者活动</option>
+        </select>
+        <button class="btn btn-sm btn-primary" onclick="addActivity()" style="flex:0;">＋ 添加</button>
+      </div>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px;">
+        提示：关闭"启用"开关可临时隐藏该活动，签到页将不再显示。
+      </p>
     </div>
 
     <!-- 人员汇总 -->
@@ -506,24 +376,22 @@ tr:hover td { background: #fafafa; }
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>姓名</th><th>工号</th><th>部门</th>
-              <th class="text-center">党员活动</th><th class="text-center">志愿者活动</th>
-              <th class="text-center">总积分</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>姓名</th><th>工号</th><th>部门</th>
+            <th class="text-center">党员活动</th><th class="text-center">志愿者活动</th>
+            <th class="text-center">总积分</th>
+          </tr></thead>
           <tbody id="summary-tbody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- 详细记录 -->
+    <!-- 签到明细 -->
     <div class="card">
       <div class="card-title">📋 签到明细</div>
       <div class="filter-bar">
-        <input type="text" id="filter-name" placeholder="姓名搜索..." oninput="renderRecords()">
-        <input type="text" id="filter-id" placeholder="工号搜索..." oninput="renderRecords()">
+        <input type="text" id="filter-name" placeholder="姓名..." oninput="renderRecords()">
+        <input type="text" id="filter-id" placeholder="工号..." oninput="renderRecords()">
         <select id="filter-type" onchange="renderRecords()">
           <option value="">全部类型</option>
           <option value="party">党员活动</option>
@@ -539,12 +407,10 @@ tr:hover td { background: #fafafa; }
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>姓名</th><th>工号</th><th>部门</th><th>活动类型</th>
-              <th>活动名称</th><th>签到时间</th><th></th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>姓名</th><th>工号</th><th>部门</th><th>活动类型</th>
+            <th>活动名称</th><th>签到时间</th><th></th>
+          </tr></thead>
           <tbody id="records-tbody"></tbody>
         </table>
       </div>
@@ -556,24 +422,37 @@ tr:hover td { background: #fafafa; }
       <div class="card-title">📱 生成签到二维码</div>
       <div class="qr-section">
         <p style="font-size:13px;color:var(--text-light);margin-bottom:8px;">
-          将此 HTML 文件部署到可访问的地址后，在下方输入完整 URL 即可生成二维码，打印后张贴供扫码签到。
+          输入签到页面的 URL 地址，生成二维码张贴后供员工扫码签到。
         </p>
-        <input type="text" id="qr-url" class="qr-url-input" placeholder="例如：http://192.168.1.100:8080/checkin-system.html">
+        <input type="text" id="qr-url" class="qr-url-input" placeholder="例如：https://wuye-55555.github.io/checkin/">
         <br>
         <button class="btn btn-sm btn-primary" onclick="generateQR()">生成二维码</button>
         <div id="qr-result"></div>
-        <div style="font-size:12px;color:var(--text-light);margin-top:12px;text-align:left;">
-          <strong>部署方式（任选一种）：</strong><br>
-          ① 局域网：在本机运行 <code>python -m http.server 8080</code>，手机连同一 WiFi 访问<br>
-          ② 免费托管：上传到 <a href="https://pages.github.com" target="_blank">GitHub Pages</a> 获取公开 URL<br>
-          ③ 内网穿透：使用 <a href="https://ngrok.com" target="_blank">ngrok</a> 免费版暴露本地服务
+      </div>
+    </div>
+
+    <!-- 系统设置 -->
+    <div class="card">
+      <div class="card-title">⚙ 系统设置</div>
+      <div class="setting-row">
+        <span class="setting-label">管理员密码</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input type="text" id="setting-password" placeholder="设置密码">
+          <button class="btn btn-sm btn-outline" onclick="saveSettings()">保存</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">每次签到积分</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input type="number" id="setting-points" value="1" min="1" style="width:80px;">
+          <button class="btn btn-sm btn-outline" onclick="saveSettings()">保存</button>
         </div>
       </div>
     </div>
 
     <!-- 数据管理 -->
     <div class="card">
-      <div class="card-title">💾 数据管理</div>
+      <div class="card-title">💾 数据备份与恢复</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-sm btn-outline" onclick="backupData()">📤 备份数据 (JSON)</button>
         <button class="btn btn-sm btn-outline" onclick="document.getElementById('restore-input').click()">📥 恢复数据</button>
@@ -589,50 +468,195 @@ tr:hover td { background: #fafafa; }
 </div>
 
 <script>
-// ==================== 数据管理 ====================
-const STORAGE_KEY = 'checkin_records_v2';
+// ==================== 存储 ====================
+var STORAGE_KEY = 'checkin_records_v3';
+var ACTIVITIES_KEY = 'checkin_activities_v3';
+var SETTINGS_KEY = 'checkin_settings_v3';
+var IDENTITY_KEY = 'checkin_identity_v3';
 
 function getRecords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveRecords(r) { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); }
+
+function getActivities() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  } catch (e) {
-    return [];
+    var arr = JSON.parse(localStorage.getItem(ACTIVITIES_KEY));
+    if (arr && arr.length > 0) return arr;
+  } catch(e) {}
+  // 默认活动
+  return [
+    { id: '1', name: '党员活动', type: 'party', active: true },
+    { id: '2', name: '志愿者活动', type: 'volunteer', active: true }
+  ];
+}
+function saveActivities(arr) { localStorage.setItem(ACTIVITIES_KEY, JSON.stringify(arr)); }
+
+function getSettings() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    if (s) return s;
+  } catch(e) {}
+  return { password: 'admin123', pointsPerCheckin: 1 };
+}
+function saveSettingsObj(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+// ==================== 密码门 ====================
+function showPasswordGate() {
+  var settings = getSettings();
+  var overlay = document.createElement('div');
+  overlay.className = 'pwd-overlay';
+  overlay.id = 'pwd-overlay';
+  overlay.innerHTML =
+    '<div class="pwd-dialog">' +
+    '<h3>🔒 管理员验证</h3>' +
+    '<p class="pwd-hint">请输入管理密码进入后台</p>' +
+    '<input type="password" id="pwd-input" placeholder="输入密码" autofocus>' +
+    '<p class="pwd-error" id="pwd-error">密码错误，请重试</p>' +
+    '<button class="btn btn-primary" onclick="verifyPassword()">确认</button>' +
+    '<button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="document.getElementById(\'pwd-overlay\').remove()">取消</button>' +
+    '</div>';
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) overlay.remove();
+  });
+  document.body.appendChild(overlay);
+  setTimeout(function() {
+    var inp = document.getElementById('pwd-input');
+    if (inp) inp.focus();
+  }, 100);
+  // 回车提交
+  overlay.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') verifyPassword();
+  });
+}
+
+function verifyPassword() {
+  var input = document.getElementById('pwd-input').value;
+  var settings = getSettings();
+  if (input === settings.password) {
+    document.getElementById('pwd-overlay').remove();
+    switchView('admin');
+  } else {
+    var err = document.getElementById('pwd-error');
+    err.style.display = 'block';
+    document.getElementById('pwd-input').value = '';
+    document.getElementById('pwd-input').focus();
   }
 }
 
-function saveRecords(records) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+// ==================== 活动管理（后台） ====================
+function renderActivityMgmt() {
+  var activities = getActivities();
+  var container = document.getElementById('activity-mgmt-list');
+  if (activities.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light);text-align:center;padding:12px;">暂无活动，请添加</p>';
+    return;
+  }
+  container.innerHTML = activities.map(function(a, i) {
+    var typeLabel = a.type === 'party' ? '🏴 党员活动' : '💚 志愿者活动';
+    var statusBadge = a.active
+      ? '<span class="badge badge-active">启用</span>'
+      : '<span class="badge badge-inactive">停用</span>';
+    return '<div class="activity-mgmt-row">' +
+      '<div class="am-info">' +
+      '<div class="am-name">' + escHtml(a.name) + ' ' + statusBadge + '</div>' +
+      '<div class="am-meta">' + typeLabel + '</div>' +
+      '</div>' +
+      '<div class="am-actions">' +
+      '<button class="btn btn-sm btn-outline" onclick="toggleActivity(\'' + a.id + '\')">' + (a.active ? '停用' : '启用') + '</button>' +
+      '<button class="btn btn-sm btn-danger" onclick="deleteActivity(\'' + a.id + '\')">删除</button>' +
+      '</div>' +
+      '</div>';
+  }).join('');
 }
 
-function addRecord(record) {
-  const records = getRecords();
-  records.unshift(record); // 最新在前
-  saveRecords(records);
+function addActivity() {
+  var name = document.getElementById('new-act-name').value.trim();
+  var type = document.getElementById('new-act-type').value;
+  if (!name) { showToast('请输入活动名称'); return; }
+  var activities = getActivities();
+  activities.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    name: name, type: type, active: true
+  });
+  saveActivities(activities);
+  document.getElementById('new-act-name').value = '';
+  renderActivityMgmt();
+  refreshCheckinActivities();
+  showToast('活动已添加');
 }
 
-function deleteRecord(id) {
-  let records = getRecords();
-  records = records.filter(r => r.id !== id);
-  saveRecords(records);
+function toggleActivity(id) {
+  var activities = getActivities();
+  var a = activities.find(function(x) { return x.id === id; });
+  if (a) { a.active = !a.active; }
+  saveActivities(activities);
+  renderActivityMgmt();
+  refreshCheckinActivities();
+  showToast(a && a.active ? '已启用' : '已停用');
+}
+
+function deleteActivity(id) {
+  if (!confirm('确定删除这个活动配置吗？（不影响已有签到记录）')) return;
+  var activities = getActivities().filter(function(a) { return a.id !== id; });
+  saveActivities(activities);
+  renderActivityMgmt();
+  refreshCheckinActivities();
+  showToast('活动已删除');
+}
+
+// ==================== 签到页动态活动列表 ====================
+function refreshCheckinActivities() {
+  var activities = getActivities().filter(function(a) { return a.active; });
+  var container = document.getElementById('activity-list');
+  if (activities.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-light);">暂无可用活动</div>';
+    return;
+  }
+  container.innerHTML = activities.map(function(a) {
+    var emoji = a.type === 'party' ? '🏴' : '💚';
+    var typeLabel = a.type === 'party' ? '党员活动' : '志愿者活动';
+    return '<div class="activity-card" data-id="' + a.id + '" data-type="' + a.type + '" onclick="selectCheckinActivity(this, \'' + a.id + '\', \'' + a.type + '\')">' +
+      '<span class="ac-emoji">' + emoji + '</span>' +
+      '<div class="ac-info">' +
+      '<div class="ac-name">' + escHtml(a.name) + '</div>' +
+      '<div class="ac-type-tag" style="color:var(--text-light);">' + typeLabel + '</div>' +
+      '</div>' +
+      '<div class="ac-check">✓</div>' +
+      '</div>';
+  }).join('');
+  document.getElementById('selectedActivityId').value = '';
+}
+
+function selectCheckinActivity(el, id, type) {
+  // 取消所有选中
+  var cards = document.querySelectorAll('.activity-card');
+  cards.forEach(function(c) {
+    c.classList.remove('selected', 'selected-vol');
+  });
+  // 选中当前
+  if (type === 'volunteer') {
+    el.classList.add('selected-vol');
+  } else {
+    el.classList.add('selected');
+  }
+  document.getElementById('selectedActivityId').value = id;
 }
 
 // ==================== 签到逻辑 ====================
-const IDENTITY_KEY = 'checkin_identity_v2';
-
-// 缓存最近签到的身份（同设备下次自动识别）
 function saveIdentity(name, employeeId, department) {
   try {
     localStorage.setItem(IDENTITY_KEY, JSON.stringify({
-      name, employeeId, department, updatedAt: Date.now()
+      name: name, employeeId: employeeId, department: department, updatedAt: Date.now()
     }));
-  } catch (e) { /* localStorage 满了就忽略 */ }
+  } catch(e) {}
 }
 
 function loadIdentity() {
   try {
     var data = JSON.parse(localStorage.getItem(IDENTITY_KEY));
     if (data && data.name && data.employeeId) return data;
-  } catch (e) { /* ignore */ }
+  } catch(e) {}
   return null;
 }
 
@@ -645,16 +669,13 @@ function clearIdentity() {
   document.getElementById('employeeId').value = '';
   document.getElementById('department').value = '';
   document.getElementById('name').focus();
-  showToast('身份信息已清除，请重新填写');
+  showToast('身份信息已清除');
 }
 
 function applyIdentity(identity) {
-  // 预填表单
   document.getElementById('name').value = identity.name;
   document.getElementById('employeeId').value = identity.employeeId;
   document.getElementById('department').value = identity.department || '';
-
-  // 显示身份卡片
   document.getElementById('id-avatar-text').textContent = identity.name.charAt(0);
   document.getElementById('id-name-display').textContent = identity.name;
   var metaParts = [];
@@ -662,8 +683,6 @@ function applyIdentity(identity) {
   if (identity.department) metaParts.push(identity.department);
   document.getElementById('id-meta-display').textContent = metaParts.join(' · ');
   document.getElementById('identity-badge').classList.remove('hidden');
-
-  // 折叠身份字段
   document.getElementById('identity-fields').classList.add('collapsed');
   document.getElementById('collapse-toggle').classList.remove('hidden');
   document.getElementById('collapse-toggle').textContent = '▼ 展开修改信息';
@@ -681,175 +700,148 @@ function toggleIdentityFields() {
   }
 }
 
-// 大卡片活动类型选择
-function selectActivityType(type) {
-  document.getElementById('activityType').value = type;
-  document.getElementById('type-opt-party').className =
-    'activity-type-option' + (type === 'party' ? ' selected-party' : '');
-  document.getElementById('type-opt-volunteer').className =
-    'activity-type-option' + (type === 'volunteer' ? ' selected-volunteer' : '');
-}
-
-function isSameDay(dateStr1, dateStr2) {
-  return dateStr1 === dateStr2;
-}
-
-function checkDuplicate(name, employeeId, activityType, date) {
-  const records = getRecords();
-  return records.some(r =>
-    r.employeeId === employeeId &&
-    r.activityType === activityType &&
-    isSameDay(r.date, date)
-  );
-}
-
 function handleCheckIn(e) {
   e.preventDefault();
 
   var name = document.getElementById('name').value.trim();
   var employeeId = document.getElementById('employeeId').value.trim();
   var department = document.getElementById('department').value.trim();
-  var activityType = document.getElementById('activityType').value;
-  var activityName = document.getElementById('activityName').value.trim();
+  var activityId = document.getElementById('selectedActivityId').value;
 
-  if (!name || !employeeId || !activityType) {
-    showToast('请填写姓名、工号并选择活动类型');
-    return;
-  }
+  if (!name || !employeeId) { showToast('请填写姓名和工号'); return; }
+  if (!activityId) { showToast('请选择一个活动'); return; }
+
+  var activities = getActivities();
+  var activity = activities.find(function(a) { return a.id === activityId; });
+  if (!activity) { showToast('活动不存在，请刷新页面'); return; }
 
   var now = new Date();
   var dateStr = now.toISOString().split('T')[0];
 
-  if (checkDuplicate(name, employeeId, activityType, dateStr)) {
-    var typeLabel = activityType === 'party' ? '党员活动' : '志愿者活动';
-    showToast('你今天已签到过「' + typeLabel + '」，无需重复签到');
+  // 防重复：同人同活动同天
+  var records = getRecords();
+  var dup = records.some(function(r) {
+    return r.employeeId === employeeId && r.activityId === activityId && r.date === dateStr;
+  });
+  if (dup) {
+    showToast('你今天已签到过「' + activity.name + '」，无需重复签到');
     return;
   }
 
   var record = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-    name: name,
-    employeeId: employeeId,
-    department: department || '-',
-    activityType: activityType,
-    activityName: activityName || (activityType === 'party' ? '党员活动' : '志愿者活动'),
+    name: name, employeeId: employeeId, department: department || '-',
+    activityType: activity.type,
+    activityName: activity.name,
+    activityId: activity.id,
     timestamp: now.toISOString(),
     date: dateStr
   };
 
-  addRecord(record);
+  records.unshift(record);
+  saveRecords(records);
 
-  // 记住身份，下次同一设备自动识别
+  // 记住身份
   saveIdentity(name, employeeId, department);
   applyIdentity({ name: name, employeeId: employeeId, department: department });
 
-  // 只清空活动相关字段，保留身份信息
-  document.getElementById('activityType').value = '';
-  document.getElementById('type-opt-party').className = 'activity-type-option';
-  document.getElementById('type-opt-volunteer').className = 'activity-type-option';
-  document.getElementById('activityName').value = '';
+  // 清空活动选择
+  document.getElementById('selectedActivityId').value = '';
+  var cards = document.querySelectorAll('.activity-card');
+  cards.forEach(function(c) { c.classList.remove('selected', 'selected-vol'); });
 
-  showSuccess(name, activityType);
+  showSuccess(name, activity);
   renderRecentList();
 }
 
-// ==================== 成功弹窗 ====================
-function showSuccess(name, activityType) {
-  const typeLabel = activityType === 'party' ? '党员活动' : '志愿者活动';
-  const typeEmoji = activityType === 'party' ? '🏴' : '💚';
-
-  const overlay = document.createElement('div');
+function showSuccess(name, activity) {
+  var emoji = activity.type === 'party' ? '🏴' : '💚';
+  var overlay = document.createElement('div');
   overlay.className = 'success-overlay';
-  overlay.innerHTML = `
-    <div class="success-dialog">
-      <div class="checkmark">✓</div>
-      <h3>签到成功！</h3>
-      <p>${name}，你已成功签到<br>${typeEmoji} ${typeLabel}</p>
-      <button class="btn btn-primary" onclick="this.closest('.success-overlay').remove()">确定</button>
-    </div>
-  `;
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) overlay.remove();
-  });
+  overlay.innerHTML =
+    '<div class="success-dialog">' +
+    '<div class="checkmark">✓</div>' +
+    '<h3>签到成功！</h3>' +
+    '<p>' + escHtml(name) + '，你已成功签到<br>' + emoji + ' ' + escHtml(activity.name) + '</p>' +
+    '<button class="btn btn-primary" onclick="this.closest(\'.success-overlay\').remove()">确定</button>' +
+    '</div>';
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
   document.body.appendChild(overlay);
-
-  // 2.5秒后自动关闭
-  setTimeout(() => {
-    if (overlay.parentNode) overlay.remove();
-  }, 2500);
+  setTimeout(function() { if (overlay.parentNode) overlay.remove(); }, 2500);
 }
 
-// ==================== Toast ====================
 function showToast(msg) {
-  const existing = document.querySelector('.toast');
+  var existing = document.querySelector('.toast');
   if (existing) existing.remove();
-
-  const toast = document.createElement('div');
+  var toast = document.createElement('div');
   toast.className = 'toast';
   toast.textContent = msg;
   document.body.appendChild(toast);
-  setTimeout(() => { if (toast.parentNode) toast.remove(); }, 2500);
+  setTimeout(function() { if (toast.parentNode) toast.remove(); }, 2500);
 }
 
-// ==================== 近期签到列表 ====================
 function renderRecentList() {
-  const records = getRecords();
-  const list = document.getElementById('recent-list');
-
+  var records = getRecords();
+  var list = document.getElementById('recent-list');
   if (records.length === 0) {
     list.innerHTML = '<li style="color:var(--text-light);text-align:center;padding:20px;">暂无签到记录</li>';
     return;
   }
-
-  const recent = records.slice(0, 10);
-  list.innerHTML = recent.map(r => {
-    const typeLabel = r.activityType === 'party' ? '党员活动' : '志愿者活动';
-    const typeClass = r.activityType === 'party' ? 'type-party' : 'type-volunteer';
-    const time = new Date(r.timestamp);
-    const timeStr = `${time.getMonth() + 1}/${time.getDate()} ${String(time.getHours()).padStart(2,'0')}:${String(time.getMinutes()).padStart(2,'0')}`;
-    return `<li>
-      <span class="r-name">${escHtml(r.name)}</span>
-      <span class="r-type ${typeClass}">${typeLabel}</span>
-      <span class="r-time">${timeStr}</span>
-    </li>`;
+  var recent = records.slice(0, 10);
+  list.innerHTML = recent.map(function(r) {
+    var typeLabel = r.activityType === 'party' ? '党员活动' : '志愿者活动';
+    var typeClass = r.activityType === 'party' ? 'type-party' : 'type-volunteer';
+    var d = new Date(r.timestamp);
+    var timeStr = (d.getMonth()+1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return '<li>' +
+      '<span class="r-name">' + escHtml(r.name) + '</span>' +
+      '<span class="r-type ' + typeClass + '">' + typeLabel + '</span>' +
+      '<span class="r-time">' + timeStr + '</span>' +
+      '</li>';
   }).join('');
 }
 
 function escHtml(str) {
-  const div = document.createElement('div');
+  var div = document.createElement('div');
   div.textContent = str;
   return div.innerHTML;
 }
+
+function pad(n) { return String(n).padStart(2, '0'); }
 
 // ==================== 视图切换 ====================
 function switchView(view) {
   if (view === 'admin') {
     document.getElementById('checkin-view').classList.add('hidden');
     document.getElementById('admin-view').classList.remove('hidden');
-    document.getElementById('header-subtitle').textContent = '管理后台 · 统计与导出';
+    document.getElementById('header-subtitle').textContent = '管理后台 · 配置与统计';
     refreshAdmin();
   } else {
     document.getElementById('admin-view').classList.add('hidden');
     document.getElementById('checkin-view').classList.remove('hidden');
     document.getElementById('header-subtitle').textContent = '扫码签到 · 自动统计 · 积分管理';
+    refreshCheckinActivities();
     renderRecentList();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ==================== 管理后台 ====================
 function refreshAdmin() {
   renderStats();
+  renderActivityMgmt();
   renderSummary();
   renderRecords();
+  // 回填设置
+  var s = getSettings();
+  document.getElementById('setting-password').value = s.password;
+  document.getElementById('setting-points').value = s.pointsPerCheckin;
 }
 
 function renderStats() {
-  const records = getRecords();
-  const people = new Set(records.map(r => r.employeeId)).size;
-  const partyCount = records.filter(r => r.activityType === 'party').length;
-  const volunteerCount = records.filter(r => r.activityType === 'volunteer').length;
-
+  var records = getRecords();
+  var people = new Set(records.map(function(r) { return r.employeeId; })).size;
+  var partyCount = records.filter(function(r) { return r.activityType === 'party'; }).length;
+  var volunteerCount = records.filter(function(r) { return r.activityType === 'volunteer'; }).length;
   document.getElementById('stat-total').textContent = records.length;
   document.getElementById('stat-people').textContent = people;
   document.getElementById('stat-party').textContent = partyCount;
@@ -857,106 +849,89 @@ function renderStats() {
 }
 
 function getPersonSummary() {
-  const records = getRecords();
-  const map = {};
-
-  records.forEach(r => {
-    const key = r.employeeId;
+  var records = getRecords();
+  var map = {};
+  records.forEach(function(r) {
+    var key = r.employeeId;
     if (!map[key]) {
-      map[key] = {
-        name: r.name,
-        employeeId: r.employeeId,
-        department: r.department,
-        partyCount: 0,
-        volunteerCount: 0,
-        total: 0
-      };
+      map[key] = { name: r.name, employeeId: r.employeeId, department: r.department, partyCount: 0, volunteerCount: 0, total: 0 };
     }
     if (r.activityType === 'party') map[key].partyCount++;
     if (r.activityType === 'volunteer') map[key].volunteerCount++;
     map[key].total = map[key].partyCount + map[key].volunteerCount;
-    // 使用最新的姓名和部门
     map[key].name = r.name;
     map[key].department = r.department;
   });
-
-  return Object.values(map).sort((a, b) => b.total - a.total);
+  return Object.values(map).sort(function(a, b) { return b.total - a.total; });
 }
 
 function renderSummary() {
-  const search = (document.getElementById('summary-search')?.value || '').toLowerCase();
-  let summary = getPersonSummary();
-
+  var search = (document.getElementById('summary-search') && document.getElementById('summary-search').value || '').toLowerCase();
+  var summary = getPersonSummary();
   if (search) {
-    summary = summary.filter(s =>
-      s.name.toLowerCase().includes(search) ||
-      s.employeeId.toLowerCase().includes(search)
-    );
+    summary = summary.filter(function(s) {
+      return s.name.toLowerCase().indexOf(search) !== -1 || s.employeeId.toLowerCase().indexOf(search) !== -1;
+    });
   }
-
-  const tbody = document.getElementById('summary-tbody');
+  var tbody = document.getElementById('summary-tbody');
   if (summary.length === 0) {
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-light);">暂无数据</td></tr>';
     return;
   }
-
-  tbody.innerHTML = summary.map(s => `
-    <tr>
-      <td>${escHtml(s.name)}</td>
-      <td>${escHtml(s.employeeId)}</td>
-      <td>${escHtml(s.department)}</td>
-      <td class="text-center">${s.partyCount}</td>
-      <td class="text-center">${s.volunteerCount}</td>
-      <td class="text-center" style="font-weight:700;color:var(--primary);">${s.total}</td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = summary.map(function(s) {
+    return '<tr>' +
+      '<td>' + escHtml(s.name) + '</td>' +
+      '<td>' + escHtml(s.employeeId) + '</td>' +
+      '<td>' + escHtml(s.department) + '</td>' +
+      '<td class="text-center">' + s.partyCount + '</td>' +
+      '<td class="text-center">' + s.volunteerCount + '</td>' +
+      '<td class="text-center" style="font-weight:700;color:var(--primary);">' + s.total + '</td>' +
+      '</tr>';
+  }).join('');
 }
 
 function renderRecords() {
-  const nameFilter = (document.getElementById('filter-name')?.value || '').toLowerCase();
-  const idFilter = (document.getElementById('filter-id')?.value || '').toLowerCase();
-  const typeFilter = document.getElementById('filter-type')?.value || '';
-  const dateFrom = document.getElementById('filter-date-from')?.value || '';
-  const dateTo = document.getElementById('filter-date-to')?.value || '';
+  var nameFilter = (document.getElementById('filter-name') && document.getElementById('filter-name').value || '').toLowerCase();
+  var idFilter = (document.getElementById('filter-id') && document.getElementById('filter-id').value || '').toLowerCase();
+  var typeFilter = document.getElementById('filter-type') && document.getElementById('filter-type').value || '';
+  var dateFrom = document.getElementById('filter-date-from') && document.getElementById('filter-date-from').value || '';
+  var dateTo = document.getElementById('filter-date-to') && document.getElementById('filter-date-to').value || '';
 
-  let records = getRecords();
+  var records = getRecords();
+  if (nameFilter) records = records.filter(function(r) { return r.name.toLowerCase().indexOf(nameFilter) !== -1; });
+  if (idFilter) records = records.filter(function(r) { return r.employeeId.toLowerCase().indexOf(idFilter) !== -1; });
+  if (typeFilter) records = records.filter(function(r) { return r.activityType === typeFilter; });
+  if (dateFrom) records = records.filter(function(r) { return r.date >= dateFrom; });
+  if (dateTo) records = records.filter(function(r) { return r.date <= dateTo; });
 
-  if (nameFilter) records = records.filter(r => r.name.toLowerCase().includes(nameFilter));
-  if (idFilter) records = records.filter(r => r.employeeId.toLowerCase().includes(idFilter));
-  if (typeFilter) records = records.filter(r => r.activityType === typeFilter);
-  if (dateFrom) records = records.filter(r => r.date >= dateFrom);
-  if (dateTo) records = records.filter(r => r.date <= dateTo);
-
-  const tbody = document.getElementById('records-tbody');
-  const countEl = document.getElementById('records-count');
-
+  var tbody = document.getElementById('records-tbody');
+  var countEl = document.getElementById('records-count');
   if (records.length === 0) {
     tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-light);">暂无匹配记录</td></tr>';
     countEl.textContent = '';
     return;
   }
-
-  tbody.innerHTML = records.map(r => {
-    const typeLabel = r.activityType === 'party' ? '🏴 党员活动' : '💚 志愿者活动';
-    const time = new Date(r.timestamp);
-    const timeStr = `${time.getFullYear()}-${String(time.getMonth()+1).padStart(2,'0')}-${String(time.getDate()).padStart(2,'0')} ${String(time.getHours()).padStart(2,'0')}:${String(time.getMinutes()).padStart(2,'0')}`;
-    return `<tr>
-      <td>${escHtml(r.name)}</td>
-      <td>${escHtml(r.employeeId)}</td>
-      <td>${escHtml(r.department)}</td>
-      <td>${typeLabel}</td>
-      <td>${escHtml(r.activityName)}</td>
-      <td>${timeStr}</td>
-      <td><button class="delete-btn" onclick="delRecord('${r.id}')" title="删除">×</button></td>
-    </tr>`;
+  tbody.innerHTML = records.map(function(r) {
+    var typeLabel = r.activityType === 'party' ? '🏴 党员活动' : '💚 志愿者活动';
+    var d = new Date(r.timestamp);
+    var timeStr = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return '<tr>' +
+      '<td>' + escHtml(r.name) + '</td>' +
+      '<td>' + escHtml(r.employeeId) + '</td>' +
+      '<td>' + escHtml(r.department) + '</td>' +
+      '<td>' + typeLabel + '</td>' +
+      '<td>' + escHtml(r.activityName) + '</td>' +
+      '<td>' + timeStr + '</td>' +
+      '<td><button class="delete-btn" onclick="delRecord(\'' + r.id + '\')" title="删除">×</button></td>' +
+      '</tr>';
   }).join('');
-
-  countEl.textContent = `共 ${records.length} 条记录`;
+  countEl.textContent = '共 ' + records.length + ' 条记录';
 }
 
 function delRecord(id) {
-  if (!confirm('确定删除这条签到记录吗？此操作不可恢复。')) return;
-  deleteRecord(id);
+  if (!confirm('确定删除这条签到记录吗？')) return;
+  var records = getRecords().filter(function(r) { return r.id !== id; });
+  saveRecords(records);
   refreshAdmin();
   showToast('已删除');
 }
@@ -978,107 +953,96 @@ function clearAllData() {
   showToast('所有数据已清空');
 }
 
+// ==================== 设置保存 ====================
+function saveSettings() {
+  var password = document.getElementById('setting-password').value.trim();
+  var points = parseInt(document.getElementById('setting-points').value) || 1;
+  if (!password) { showToast('密码不能为空'); return; }
+  saveSettingsObj({ password: password, pointsPerCheckin: Math.max(1, points) });
+  showToast('设置已保存');
+}
+
 // ==================== 导出 ====================
 function downloadCSV(filename, rows) {
-  // 添加 BOM 让 Excel 正确识别 UTF-8 中文
-  const BOM = '﻿';
-  const csv = BOM + rows.map(row => row.map(cell => {
-    // CSV 转义：包含逗号、引号或换行的字段用引号包裹
-    const str = String(cell);
-    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-      return '"' + str.replace(/"/g, '""') + '"';
-    }
-    return str;
-  }).join(',')).join('\n');
-
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  var BOM = '﻿';
+  var csv = BOM + rows.map(function(row) {
+    return row.map(function(cell) {
+      var str = String(cell);
+      if (str.indexOf(',') !== -1 || str.indexOf('"') !== -1 || str.indexOf('\n') !== -1) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }).join(',');
+  }).join('\n');
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
 function exportCSV() {
-  const records = getRecords();
-  if (records.length === 0) { showToast('暂无数据可导出'); return; }
-
-  const rows = [['姓名', '工号', '部门', '活动类型', '活动名称', '签到日期', '签到时间']];
-  records.forEach(r => {
-    const time = new Date(r.timestamp);
-    rows.push([
-      r.name, r.employeeId, r.department,
+  var records = getRecords();
+  if (records.length === 0) { showToast('暂无数据'); return; }
+  var rows = [['姓名', '工号', '部门', '活动类型', '活动名称', '签到日期', '签到时间']];
+  records.forEach(function(r) {
+    var d = new Date(r.timestamp);
+    rows.push([r.name, r.employeeId, r.department,
       r.activityType === 'party' ? '党员活动' : '志愿者活动',
-      r.activityName, r.date,
-      `${String(time.getHours()).padStart(2,'0')}:${String(time.getMinutes()).padStart(2,'0')}`
-    ]);
+      r.activityName, r.date, pad(d.getHours()) + ':' + pad(d.getMinutes())]);
   });
-
-  downloadCSV(`签到明细_${new Date().toISOString().split('T')[0]}.csv`, rows);
+  downloadCSV('签到明细_' + new Date().toISOString().split('T')[0] + '.csv', rows);
   showToast('明细导出成功！');
 }
 
 function exportSummaryCSV() {
-  const summary = getPersonSummary();
-  if (summary.length === 0) { showToast('暂无数据可导出'); return; }
-
-  const rows = [['姓名', '工号', '部门', '党员活动次数', '志愿者活动次数', '总积分']];
-  summary.forEach(s => {
-    rows.push([s.name, s.employeeId, s.department, s.partyCount, s.volunteerCount, s.total]);
-  });
-
-  // 添加汇总行
-  const totalParty = summary.reduce((sum, s) => sum + s.partyCount, 0);
-  const totalVolunteer = summary.reduce((sum, s) => sum + s.volunteerCount, 0);
+  var summary = getPersonSummary();
+  if (summary.length === 0) { showToast('暂无数据'); return; }
+  var rows = [['姓名', '工号', '部门', '党员活动次数', '志愿者活动次数', '总积分']];
+  summary.forEach(function(s) { rows.push([s.name, s.employeeId, s.department, s.partyCount, s.volunteerCount, s.total]); });
+  var totalParty = summary.reduce(function(sum, s) { return sum + s.partyCount; }, 0);
+  var totalVolunteer = summary.reduce(function(sum, s) { return sum + s.volunteerCount; }, 0);
   rows.push(['', '', '合计', totalParty, totalVolunteer, totalParty + totalVolunteer]);
-
-  downloadCSV(`人员参与汇总_${new Date().toISOString().split('T')[0]}.csv`, rows);
+  downloadCSV('人员参与汇总_' + new Date().toISOString().split('T')[0] + '.csv', rows);
   showToast('汇总表导出成功！');
 }
 
 // ==================== 备份恢复 ====================
 function backupData() {
-  const data = {
+  var data = {
     records: getRecords(),
+    activities: getActivities(),
+    settings: getSettings(),
     exportTime: new Date().toISOString(),
-    version: '2.0'
+    version: '3.0'
   };
-  const json = JSON.stringify(data, null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
+  var json = JSON.stringify(data, null, 2);
+  var blob = new Blob([json], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
   a.href = url;
-  a.download = `签到数据备份_${new Date().toISOString().split('T')[0]}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.download = '签到数据备份_' + new Date().toISOString().split('T')[0] + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast('数据备份成功！');
+  showToast('备份成功！（含签到记录+活动配置+设置）');
 }
 
 function restoreData(input) {
-  const file = input.files[0];
+  var file = input.files[0];
   if (!file) return;
-
-  if (!confirm('恢复数据将覆盖当前所有签到记录，确定继续？')) {
-    input.value = '';
-    return;
-  }
-
-  const reader = new FileReader();
+  if (!confirm('恢复数据将覆盖当前所有记录和配置，确定继续？')) { input.value = ''; return; }
+  var reader = new FileReader();
   reader.onload = function(e) {
     try {
-      const data = JSON.parse(e.target.result);
-      if (!data.records || !Array.isArray(data.records)) {
-        throw new Error('无效的数据格式');
-      }
+      var data = JSON.parse(e.target.result);
+      if (!data.records || !Array.isArray(data.records)) throw new Error('无效格式');
       saveRecords(data.records);
+      if (data.activities) saveActivities(data.activities);
+      if (data.settings) saveSettingsObj(data.settings);
       refreshAdmin();
-      showToast(`数据恢复成功！共导入 ${data.records.length} 条记录`);
-    } catch (err) {
+      showToast('恢复成功！共导入 ' + data.records.length + ' 条记录');
+    } catch(err) {
       showToast('文件格式错误，无法恢复');
     }
     input.value = '';
@@ -1088,57 +1052,49 @@ function restoreData(input) {
 
 // ==================== 二维码生成 ====================
 function generateQR() {
-  const url = document.getElementById('qr-url').value.trim();
+  var url = document.getElementById('qr-url').value.trim();
   if (!url) { showToast('请输入签到页面的 URL 地址'); return; }
-
-  const container = document.getElementById('qr-result');
-  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}&margin=10`;
-  container.innerHTML = `
-    <img src="${qrApiUrl}" alt="签到二维码" width="220" height="220" style="margin:12px 0;border:1px solid #e0e0e0;border-radius:8px;">
-    <p style="font-size:12px;color:var(--text-light);word-break:break-all;">${escHtml(url)}</p>
-    <button class="btn btn-sm btn-outline" onclick="printQR()">🖨 打印二维码</button>
-  `;
+  var container = document.getElementById('qr-result');
+  var qrApiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(url) + '&margin=10';
+  container.innerHTML =
+    '<img src="' + qrApiUrl + '" alt="签到二维码" width="220" height="220" style="margin:12px 0;border:1px solid #e0e0e0;border-radius:8px;">' +
+    '<p style="font-size:12px;color:var(--text-light);word-break:break-all;">' + escHtml(url) + '</p>' +
+    '<button class="btn btn-sm btn-outline" onclick="printQR()">🖨 打印二维码</button>';
 }
 
 function printQR() {
-  const img = document.querySelector('#qr-result img');
+  var img = document.querySelector('#qr-result img');
   if (!img) return;
-  const w = window.open('', '_blank');
-  w.document.write(`<!DOCTYPE html><html><head><title>签到二维码</title><style>body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;}img{max-width:100%;}</style></head><body>${img.outerHTML}</body></html>`);
+  var w = window.open('', '_blank');
+  w.document.write('<!DOCTYPE html><html><head><title>签到二维码</title><style>body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;}img{max-width:100%;}</style></head><body>' + img.outerHTML + '</body></html>');
   w.document.close();
-  setTimeout(() => w.print(), 500);
+  setTimeout(function() { w.print(); }, 500);
 }
 
 // ==================== 初始化 ====================
 function init() {
   try {
-    // 检查浏览器兼容性
     if (typeof localStorage === 'undefined') {
       document.body.innerHTML = '<div style="padding:40px;text-align:center;"><h2>浏览器不兼容</h2><p>请使用 Chrome、Edge、Firefox 或 Safari 的最新版本。</p></div>';
       return;
     }
 
-    // 加载缓存身份，自动预填表单（同一设备下次扫码无需再打字）
+    // 加载缓存身份
     var identity = loadIdentity();
-    if (identity) {
-      applyIdentity(identity);
-    }
+    if (identity) applyIdentity(identity);
 
+    // 渲染活动列表
+    refreshCheckinActivities();
     renderRecentList();
 
     var form = document.getElementById('checkin-form');
-    if (form) {
-      form.addEventListener('submit', handleCheckIn);
-    }
+    if (form) form.addEventListener('submit', handleCheckIn);
 
-    // 通过 URL hash 直接进入管理页
-    if (window.location.hash === '#admin') {
-      switchView('admin');
-    }
-  } catch (e) {
-    console.error('签到系统初始化失败:', e);
+    if (window.location.hash === '#admin') showPasswordGate();
+  } catch(e) {
+    console.error('初始化失败:', e);
     document.getElementById('checkin-view').innerHTML =
-      '<div class="card" style="text-align:center;padding:40px;"><h3>加载失败</h3><p style="color:var(--text-light);">请刷新页面重试，或检查浏览器是否支持 localStorage。</p></div>';
+      '<div class="card" style="text-align:center;padding:40px;"><h3>加载失败</h3><p style="color:var(--text-light);">请刷新页面重试。</p></div>';
   }
 }
 
@@ -1148,13 +1104,12 @@ if (document.readyState === 'loading') {
   init();
 }
 
-// 监听 storage 变化（多标签页同步）
+// 多标签页同步
 window.addEventListener('storage', function(e) {
-  if (e.key === STORAGE_KEY) {
+  if (e.key === STORAGE_KEY || e.key === ACTIVITIES_KEY) {
+    refreshCheckinActivities();
     renderRecentList();
-    if (!document.getElementById('admin-view').classList.contains('hidden')) {
-      refreshAdmin();
-    }
+    if (!document.getElementById('admin-view').classList.contains('hidden')) refreshAdmin();
   }
 });
 </script>
